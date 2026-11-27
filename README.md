@@ -6,7 +6,7 @@ Stack: React (Vite) · Node/Express · MongoDB (Mongoose) · Redis + BullMQ · G
 ## How it works
 
 1. A user registers and logs in (JWT, bcrypt).
-2. The user connects Gmail accounts through Google OAuth. Refresh tokens are stored **AES-256-GCM encrypted** in MongoDB.
+2. The user connects Gmail accounts through Google OAuth. Refresh tokens are stored in MongoDB.
 3. The user creates a campaign: subject, message (supports `{{name}}` / `{{email}}`), recipients (typed or CSV), send time.
 4. The API stores one `EmailLog` per recipient in MongoDB and adds one **delayed BullMQ job** per recipient in Redis.
 5. When the time arrives, the worker picks the least-recently-used active Gmail account that is under its daily limit (counter kept in Redis), sends via the Gmail API, and updates the log.
